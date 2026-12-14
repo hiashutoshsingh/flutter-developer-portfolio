@@ -1,18 +1,23 @@
 name: flutter_developer_portfolio
 description: Flutter Developer Portfolio
 publish_to: 'none'
-version: 0.0.1+1
+version: 2.0.0+2
 
 environment:
-  sdk: ">=2.7.0 <3.0.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  url_launcher: 6.0.20
-  particles_flutter: 0.1.4
-  flutter_svg: 1.0.3
+  material_ui: ^1.13.0
+  url_launcher: ^6.3.3
+  flutter_svg: ^2.6.0
 
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
@@ -27,4 +32,3 @@ flutter:
           weight: 600
         - asset: asset/fonts/FiraSans-ExtraBold.ttf
           weight: 800
-
