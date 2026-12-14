@@ -1,5 +1,6 @@
 {
   "projects": {
+    "default": "portfolio-b1887",
     "prod": "portfolio-b1887"
   }
 }

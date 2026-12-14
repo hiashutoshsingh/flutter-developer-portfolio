@@ -1,72 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-    <!--    change this name-->
-    <meta name="description" content="Ashutosh Singh">
+  <!-- Replaced by `flutter build web --base-href`. Keep "/" for Firebase. -->
+  <base href="$FLUTTER_BASE_HREF">
 
-    <!-- iOS meta tags & icons -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <!--    change this name-->
-    <meta name="apple-mobile-web-app-title" content="Ashutosh Singh">
-    <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashutosh Singh — Flutter Developer</title>
+  <meta name="description" content="Ashutosh Singh is a Software Engineer from India who builds mobile and web apps with Flutter.">
+  <meta name="theme-color" content="#0a192f">
 
-    <!-- Favicon -->
-    <!--    change this image-->
-    <link rel="icon" type="image/png" href="favicon.png"/>
+  <!-- Social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashutosh Singh — Flutter Developer">
+  <meta property="og:description" content="Software Engineer from India who builds mobile apps with Flutter.">
+  <meta property="og:url" content="https://portfolio-b1887.web.app/">
+  <meta property="og:image" content="https://portfolio-b1887.web.app/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
 
-    <title>Ashutosh Singh</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" type="text/css" href="styles.css">
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Ashutosh Singh">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="assets/asset/fonts/FiraSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Analytics (same property the old Firebase SDK reported to) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CGDRMBPHQ7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CGDRMBPHQ7');
+  </script>
 </head>
 <body>
-
-<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-analytics.js"></script>
-<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-firestore.js"></script>
-<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-storage.js"></script>
-
-<!--Reference Link: https://lottiefiles.com/paulwoodward-->
-<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-<lottie-player src="https://assets5.lottiefiles.com/packages/lf20_x1z5clan.json" class="center" background="#172A45"  speed="1"  style="width: 300px; height: 300px;"  loop  autoplay></lottie-player>
-
-<script>
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  var firebaseConfig = {
-    apiKey: "AIzaSyBpBt1RS7oiPtndT9q8KTForOyiuw_B2ro",
-    authDomain: "portfolio-b1887.firebaseapp.com",
-    projectId: "portfolio-b1887",
-    storageBucket: "portfolio-b1887.appspot.com",
-    messagingSenderId: "695521873712",
-    appId: "1:695521873712:web:713c5f1d8547878351c2f5",
-    measurementId: "G-CGDRMBPHQ7"
-  };
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
-  firebase.analytics();
-
-
-
-
-</script>
-<!-- This script installs service_worker.js to provide PWA functionality to
-     application. For more information, see:
-     https://developers.google.com/web/fundamentals/primers/service-workers -->
-<script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('flutter_service_worker.js');
-      });
-    }
-
-</script>
-<!--IMPORTANT-->
-<!--increase version before deploying new change to build-->
-<script src="main.dart.js?version=16" type="application/javascript"></script>
-<!--IMPORTANT-->
+  <div id="loader" aria-label="Loading">
+    <div class="logo">A</div>
+  </div>
+  <noscript>This site needs JavaScript to run.</noscript>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('loader');
+      if (!loader) return;
+      loader.classList.add('hide');
+      setTimeout(function () { loader.remove(); }, 500);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
