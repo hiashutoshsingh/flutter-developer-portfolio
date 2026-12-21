@@ -1,11 +1,11 @@
 {
-  "name": "Ashutosh Singh — Flutter Developer",
+  "name": "Ashutosh Singh — Mobile Engineer",
   "short_name": "Ashutosh",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0a192f",
   "theme_color": "#0a192f",
-  "description": "Portfolio of Ashutosh Singh, Flutter developer.",
+  "description": "Portfolio of Ashutosh Singh, mobile engineer.",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [
