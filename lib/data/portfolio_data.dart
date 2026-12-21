@@ -10,6 +10,7 @@ class Job {
     required this.start,
     required this.end,
     required this.points,
+    this.location,
   });
 
   final String company;
@@ -18,6 +19,7 @@ class Job {
   final String start;
   final String end;
   final List<String> points;
+  final String? location;
 }
 
 class FeaturedProject {
@@ -42,12 +44,16 @@ class OtherProject {
   const OtherProject({
     required this.title,
     required this.description,
-    required this.url,
+    this.url,
+    this.tech = const [],
   });
 
   final String title;
   final String description;
-  final String url;
+
+  /// Optional: cards without a link are shown but not clickable.
+  final String? url;
+  final List<String> tech;
 }
 
 class SocialLink {
@@ -67,27 +73,34 @@ class SocialLink {
 abstract final class PortfolioData {
   static const name = 'Ashutosh Singh';
   static const shortName = 'Ashutosh';
-  static const email = 'hiashutoshkumarsingh@gmail.com';
+  static const email = 'ashutoshsingh.0207@gmail.com';
+  static const role = 'Mobile Engineer — iOS · Flutter · Android';
+  static const location = 'Bengaluru, India';
   static const tagline = 'I build mobile apps.';
   static const intro =
-      'I am a Software Developer from India who specialises in building '
-      "mobile apps. I'm fluttering right now!";
+      'Mobile engineer with 7 years of building iOS, Android and Flutter '
+      'apps in fintech, trading, food delivery and healthcare. Right now I '
+      'work on mutual funds at Sahi.';
 
   static const about = [
-    "I'm using Flutter to create mobile apps, and I've completed over ten "
-        'mobile and web projects.',
-    "I presently work as a Software Engineer at Gojek, and I'm also working "
-        'on various side projects to improve my mobile skills.',
-    'I enjoy making music beats and travelling SOLO to new places :)',
+    'I write clean, test-driven code and own features end to end, from '
+        'design systems and SDKs to backend-driven flows.',
+    'I am a Software Engineer at Sahi, where I build trading and mutual '
+        'fund features in Flutter. Before that I spent close to four years '
+        'at Gojek on iOS, chat infrastructure and the Flutter chat SDK.',
+    'Outside work I build side projects in Go and Rust, mentor engineers, '
+        'and have won hackathons like Hack on Hills and E-Summit Kanpur.',
   ];
 
   static const techStack = [
-    'Flutter',
-    'Flutter Web',
-    'Android',
-    'iOS',
-    'Python',
-    'React Native',
+    'Swift & SwiftUI',
+    'Flutter & Dart',
+    'Kotlin & Compose',
+    'UIKit & Combine',
+    'Go',
+    'Rust',
+    'BLoC & Riverpod',
+    'CI/CD & Fastlane',
   ];
 
   static const inspirationUrl = 'https://brittanychiang.com/';
@@ -97,77 +110,76 @@ abstract final class PortfolioData {
   /// Newest first.
   static const jobs = [
     Job(
-      company: 'Gojek',
+      company: 'Sahi',
       title: 'Software Engineer',
-      url: 'https://www.gojek.com/',
-      start: 'June 2022',
+      url: 'https://www.sahi.com/',
+      location: 'Bengaluru',
+      start: 'Feb 2026',
       end: 'Present',
-      points: ['UXE Engineering.'],
+      points: [
+        'Working on mutual funds at Sahi.',
+        'Built options and commodities trading tools (Strategy Builder, '
+            'Expiry Calendar, P&L Calendar, Commodity widgets) in Flutter for '
+            'mobile and desktop, used by 2 lakh traders daily.',
+        'Redesigned PAN and Account Aggregator onboarding, removing an OTP '
+            'step and raising KYC completion by 7%.',
+        'Moved the funds flow to backend control and added insufficient-funds '
+            'nudges, cutting failed orders by 16%.',
+        'Ran 10+ A/B experiments end to end; removed 3K+ lines of dead code '
+            'and fixed stability bugs in scalper, watchlist and scanners.',
+      ],
+    ),
+    Job(
+      company: 'Gojek',
+      title: 'Software Engineer II',
+      url: 'https://www.gojek.com/',
+      location: 'Bengaluru',
+      start: 'Jun 2022',
+      end: 'Feb 2026',
+      points: [
+        'Built an Instagram Stories-style Snippets feature on iOS (video, GIF, '
+            'image), raising open rate 132% and food orders ~1%.',
+        'Led iOS chat infrastructure optimisation, improving memory use, '
+            r'saving $5,000/month and cutting call drops to 5%.',
+        'Designed the iOS chat API migration with security hardening, '
+            'lowering attack rates to ~7%.',
+        'Architected the Flutter chat SDK for web and mobile, replacing a '
+            'separate web SDK; it powers chat in the food and ride apps.',
+        'Shipped an end-to-end Live Activity in SwiftUI for real-time food '
+            'order tracking, driven by APNs push notifications.',
+        'Wrote unit (XCTest) and UI tests following test-driven practices, '
+            'and reviewed code for the iOS team.',
+        'Maintained the Asphalt Flutter design system and its codegen '
+            'pipeline, reaching 100% adoption at GoPay; mentored iOS hires.',
+      ],
     ),
     Job(
       company: 'Innovaccer',
-      title: 'Software Development Engineer I',
+      title: 'Software Development Engineer 1',
       url: 'https://innovaccer.com/',
-      start: 'March 2020',
-      end: 'June 2022',
+      location: 'Noida',
+      start: 'Mar 2020',
+      end: 'Jun 2022',
       points: [
-        'Worked on the Chat SDK and built Design System components in '
-            'Flutter, used across Innovaccer mobile products and a '
-            'Telemedicine application.',
-        'Developed and released the CBO app on Android, iOS and the Web, '
-            'used by community organisations to manage social risk factors.',
-        'Worked with multi-disciplinary teams of engineers, designers and '
-            'product managers on a daily basis.',
-        'Ran discussions and demos to grow Flutter knowledge in the team and '
-            'make existing apps more scalable.',
+        'Built a Telemedicine app used by 1,000+ B2B users and the Incare '
+            'app, which onboarded 15 healthcare customers at launch.',
+        'Grew the Flutter design system and Chat SDK used across Android and '
+            'iOS apps; published 10+ reusable Flutter packages.',
+        'Automated mobile and web build sharing with CI/CD pipelines on '
+            'Jenkins, GitLab CI and Fastlane.',
       ],
     ),
     Job(
       company: 'Zappfresh',
-      title: 'Executive Software Developer',
+      title: 'Executive Android Developer',
       url: 'https://www.zappfresh.com/',
-      start: 'August 2019',
+      location: 'Gurgaon',
+      start: 'Aug 2019',
       end: 'Feb 2020',
       points: [
-        'Developed the 2.0 version of Zappfresh from the ground up using '
-            'Agile processes, with a Tech Lead and a Designer.',
-        "Built an inventory app in Flutter used at Zappfresh's many hubs.",
-        "Responsible for the design, development, testing and upkeep of "
-            "Zappfresh's app.",
-      ],
-    ),
-    Job(
-      company: 'DUIT Mobile',
-      title: 'Software Engineer Intern',
-      url: 'https://www.duit.io/',
-      start: 'March 2018',
-      end: 'Jan 2019',
-      points: [
-        'Implemented modules like profile, analytics and Realm, and '
-            'connected the app with server APIs.',
-        'Conducted and organised startup events and networked with people.',
-      ],
-    ),
-    Job(
-      company: 'SAPNE NGO',
-      title: 'Android Developer Intern',
-      url: 'http://www.sapne.org.in/',
-      start: 'Aug 2018',
-      end: 'Jan 2019',
-      points: [
-        'Improved app functionality and logic by writing modular code.',
-        'Planned and implemented new modules to attract users.',
-      ],
-    ),
-    Job(
-      company: 'Optimus Technology & IT Services',
-      title: 'Android Developer Intern',
-      url: 'https://www.optimustechnology.com/',
-      start: 'June 2017',
-      end: 'July 2017',
-      points: [
-        'Created a prototype of an E-learning app.',
-        'Used a local SQLite database to handle offline data.',
+        'Co-built the Zappfresh Android app 2.0 from scratch, now handling '
+            '5,000 daily orders.',
+        'Built a Flutter inventory app for storage hubs.',
       ],
     ),
   ];
@@ -253,24 +265,39 @@ abstract final class PortfolioData {
 
   static const otherProjects = [
     OtherProject(
+      title: 'AQI Monitor',
+      description: 'Go REST service that pulls and caches air-quality data, '
+          'served to a Flutter client.',
+      tech: ['Go', 'Flutter'],
+    ),
+    OtherProject(
+      title: 'MDS',
+      description: 'Rust CLI that generates design-system tokens and theme '
+          'code for mobile apps.',
+      tech: ['Rust'],
+    ),
+    OtherProject(
+      title: 'Whitecodel Reels',
+      description: 'Open-source short-video reels package for Flutter.',
+      url: 'https://github.com/whitecodel/whitecodel_reels',
+      tech: ['Flutter'],
+    ),
+    OtherProject(
+      title: 'SheHeroes & Sapne NGO',
+      description: 'Flutter apps built for social-impact groups.',
+      tech: ['Flutter'],
+    ),
+    OtherProject(
       title: 'Flutter Animation Examples',
       description: 'Examples of all types of widgets used for animation.',
       url: 'https://github.com/hiashutoshsingh/flutter-animation_examples',
+      tech: ['Flutter'],
     ),
     OtherProject(
       title: 'FlutterUIChallenge',
       description: 'A collection of Flutter UI screens.',
       url: 'https://github.com/hiashutoshsingh/FlutterUIChallenge',
-    ),
-    OtherProject(
-      title: 'Movie',
-      description: 'A Netflix-style app built on a movie API.',
-      url: 'https://github.com/hiashutoshsingh/Movie',
-    ),
-    OtherProject(
-      title: 'Bulletin',
-      description: 'News app built on the newsapi.org API.',
-      url: 'https://github.com/hiashutoshsingh/Bulletin',
+      tech: ['Flutter'],
     ),
   ];
 

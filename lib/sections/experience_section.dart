@@ -241,7 +241,10 @@ class _JobDetails extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          '${job.start} — ${job.end}',
+          [
+            '${job.start} — ${job.end}',
+            ?job.location,
+          ].join('  ·  '),
           style: const TextStyle(
             fontSize: 14,
             color: AppColors.lightSlate,

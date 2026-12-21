@@ -57,7 +57,19 @@ class HeroSection extends StatelessWidget {
                     ?.copyWith(fontSize: big),
               ),
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 20),
+            Reveal(
+              delay: delayStep * 3,
+              child: Text(
+                PortfolioData.role,
+                style: TextStyle(
+                  color: AppColors.lightSlate,
+                  fontSize: mobile ? 16 : 19,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
             Reveal(
               delay: delayStep * 3,
               child: ConstrainedBox(
