@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  checks: write
-  pull-requests: write
 
 jobs:
   build:
@@ -33,20 +31,28 @@ jobs:
           name: web
           path: build/web
 
+  # Pushes to main go live. No stored key: GitHub signs in to Google through
+  # Workload Identity Federation (pool "github" in project portfolio-b1887),
+  # which only trusts this repository.
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: web
           path: build/web
-      # Pushes to main go live; pull requests get a temporary preview URL.
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - id: auth
+        uses: google-github-actions/auth@v2
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: portfolio-b1887
-          channelId: ${{ github.event_name == 'pull_request' && '' || 'live' }}
+          workload_identity_provider: projects/695521873712/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deployer@portfolio-b1887.iam.gserviceaccount.com
+          token_format: access_token
+      - run: python3 tool/deploy_hosting.py build/web
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
