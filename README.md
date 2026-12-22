@@ -16,7 +16,28 @@ flutter pub get
 flutter run -d chrome
 ```
 
-All content (jobs, projects, links) lives in `lib/data/portfolio_data.dart`.
+All content (jobs, projects, links) lives in
+`lib/data/content/portfolio_content.dart`.
+
+## Structure
+
+```
+lib/
+  main.dart            entry point
+  app/                 MaterialApp, scroll behaviour
+  core/                theme tokens, breakpoints, link launcher
+  data/
+    models/            plain immutable models (Job, FeaturedProject, ...)
+    content/           the site's content
+  features/home/
+    state/             HomeSection enum, NavBarController
+    sections/          one widget per page section
+    widgets/           widgets used only by the home page
+  shared/widgets/      reusable widgets (Hoverable, ExternalLink, Reveal, ...)
+```
+
+Dependencies point one way: `features` → `shared` → `core` / `data`.
+`flutter analyze` (strict) and `flutter test` must pass before merging.
 
 ## Deploy
 
