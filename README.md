@@ -21,11 +21,11 @@ All content (jobs, projects, links) lives in `lib/data/portfolio_data.dart`.
 ## Deploy
 
 Pushing to `main` builds and deploys to Firebase Hosting through GitHub Actions
-(`.github/workflows/deploy.yml`). Pull requests get a preview URL.
+(`.github/workflows/deploy.yml`). Pull requests only build and test.
 
-The workflow needs a `FIREBASE_SERVICE_ACCOUNT` repository secret (the JSON key
-of a service account with the *Firebase Hosting Admin* role). The quickest way
-to create it is `firebase init hosting:github`.
+No secret is needed: the workflow signs in to Google with Workload Identity
+Federation as `github-deployer@portfolio-b1887.iam.gserviceaccount.com`
+(Firebase Hosting Admin), and only this repository is trusted.
 
 Manual deploy:
 
